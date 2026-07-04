@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Moon Top Up - Premium Gaming Store</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <!-- Google Fonts & FontAwesome -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: radial-gradient(circle at top, #1a103c 0%, #070412 100%);
+        }
+        /* Glassmorphism Classes */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .glass-nav {
+            background: rgba(7, 4, 18, 0.7);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        /* Glowing Effects */
+        .glow-text {
+            text-shadow: 0 0 15px rgba(168, 85, 247, 0.6);
+        }
+        .glow-btn {
+            box-shadow: 0 0 20px rgba(168, 85, 247, 0.4);
+            transition: all 0.3s ease;
+        }
+        .glow-btn:hover {
+            box-shadow: 0 0 30px rgba(168, 85, 247, 0.8);
+        }
+        /* Custom Radio Hidden */
+        .pack-input:checked + .pack-label {
+            border-color: #a855f7;
+            background: rgba(168, 85, 247, 0.15);
+            box-shadow: 0 0 15px rgba(168, 85, 247, 0.3);
+        }
+    </style>
+</head>
+<body class="text-gray-200 min-h-screen">
+
+    <!-- Navbar -->
+    <nav class="glass-nav fixed top-0 left-0 w-full z-50 px-6 py-4 flex justify-between items-center">
+        <div class="flex items-center gap-2">
+            <i class="fa-solid fa-moon text-purple-500 text-2xl glow-text"></i>
+            <span class="text-xl font-bold tracking-wider text-white">MOON <span class="text-purple-500">TOP UP</span></span>
+        </div>
+        <a href="https://wa.me/8801947119248" target="_blank" class="bg-purple-600 hover:bg-purple-700 text-white font-medium px-4 py-2 rounded-xl text-sm flex items-center gap-2 transition-all">
+            <i class="fa-brands fa-whatsapp text-lg"></i> Support
+        </a>
+    </nav>
+
+    <!-- Main Content Container -->
+    <main class="pt-28 pb-12 px-4 max-w-4xl mx-auto">
+        
+        <!-- Hero Section -->
+        <div class="text-center mb-10">
+            <h1 class="text-3xl md:text-5xl font-extrabold text-white mb-2 tracking-tight">
+                Free Fire <span class="text-purple-500 glow-text">UID Top Up</span>
+            </h1>
+            <p class="text-gray-400 text-sm md:text-base">১-৫ মিনিটের মধ্যে ১০০% নিরাপদ ও দ্রুত টপ-আপ</p>
+        </div>
+
+        <!-- Form Start -->
+        <form id="topupForm" onsubmit="handleOrder(event)" class="space-y-6">
+            
+            <!-- Step 1: Player ID -->
+            <div class="glass-card rounded-2xl p-6 shadow-xl">
+                <div class="flex items-center gap-3 mb-4">
+                    <span class="bg-purple-600 text-white w-7 h-7 rounded-full flex items-center justify-center font-bold text-sm">১</span>
+                    <h2 class="text-lg font-semibold text-white">Player UID দিন</h2>
+                </div>
+                <div class="relative">
+                    <i class="fa-solid fa-user-shield absolute left-4 top-4 text-gray-500"></i>
+                    <input type="number" id="playerUid" required placeholder="Example: 284759302" 
+                        class="w-full bg-black/40 border border-gray-700 rounded-xl pl-12 pr-4 py-3.5 text-white focus:outline-none focus:border-purple-500 focus:ring-1 focus:ring-purple-500 transition-all text-lg tracking-wider">
+                </div>
+            </div>
+
+            <!-- Step 2: Select Package -->
+            <div class="glass-card rounded-2xl p-6 shadow-xl">
+                <div class="flex items-center gap-3 mb-4">
+                    <span class="bg-purple-600 text-white w-7 h-7 rounded-full flex items-center justify-center font-bold text-sm">২</span>
+                    <h2 class="text-lg font-semibold text-white">ডায়মন্ড প্যাকেজ সিলেক্ট করুন</h2>
+                </div>
+                
+                <!-- Package Grid -->
+                <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                    
+                    <!-- Item 1 -->
+                    <label class="cursor-pointer">
+                        <input type="radio" name="diamondPack" value="115 Diamonds - 85 Tk" class="hidden pack-input" required onclick="updatePrice(85)">
+                        <div class="pack-label glass-card border border-gray-800 rounded-xl p-4 text-center transition-all flex flex-col items-center justify-center gap-1">
+                            <i class="fa-solid fa-gem text-cyan-400 text-xl mb-1"></i>
+                            <span class="font-bold text-white text-sm">115 Diamonds</span>
+                            <span class="text-purple-400 text-xs font-medium">৳ ৮৫</span>
+                        </div>
+                    </label>
+
+                    <!-- Item 2 -->
+                    <label class="cursor-pointer">
+                        <input type="radio" name="diamondPack" value="240 Diamonds - 165 Tk" class="hidden pack-input" onclick="updatePrice(165)">
+                        <div class="pack-label glass-card border border-gray-800 rounded-xl p-4 text-center transition-all flex flex-col items-center justify-center gap-1">
+                            <i class="fa-solid fa-gem text-cyan-400 text-xl mb-1"></i>
+                            <span class="font-bold text-white text-sm">240 Diamonds</span>
+                            <span class="text-purple-400 text-xs font-medium">৳ ১৬৫</span>
+                        </div>
+                    </label>
+
+                    <!-- Item 3 -->
+                    <label class="cursor-pointer">
+                        <input type="radio" name="diamondPack" value="355 Diamonds - 240 Tk" class="hidden pack-input" onclick="updatePrice(240)">
+                        <div class="pack-label glass-card border border-gray-800 rounded-xl p-4 text-center transition-all flex flex-col items-center justify-center gap-1">
+                            <i class="fa-solid fa-gem text-cyan-400 text-xl mb-1"></i>
+                            <span class="font-bold text-white text-sm">355 Diamonds</span>
+                            <span class="text-purple-400 text-xs font-medium">৳ ২৪০</span>
+                        </div>
+                    </label>
+
+                    <!-- Item 4 -->
+                    <label class="cursor-pointer">
+                        <input type="radio" name="diamondPack" value="610 Diamonds - 410 Tk" class="hidden pack-input" onclick="updatePrice(410)">
+                        <div class="pack-label glass-card border border-gray-800 rounded-xl p-4 text-center transition-all flex flex-col items-center justify-center gap-1">
+                            <i class="fa-solid fa-gem text-cyan-400 text-2xl mb-1"></i>
+                            <span class="font-bold text-white text-sm">610 Diamonds</span>
+                            <span class="text-purple-400 text-xs font-medium">৳ ৪১০</span>
+                        </div>
+                    </label>
+
+                    <!-- Item 5 -->
+                    <label class="cursor-pointer">
+                        <input type="radio" name="diamondPack" value="Weekly Membership - 160 Tk" class="hidden pack-input" onclick="updatePrice(160)">
+                        <div class="pack-label glass-card border border-gray-800 rounded-xl p-4 text-center transition-all flex flex-col items-center justify-center gap-1">
+                            <i class="fa-solid fa-crown text-amber-400 text-xl mb-1"></i>
+                            <span class="font-bold text-white text-sm">Weekly</span>
+                            <span class="text-purple-400 text-xs font-medium">৳ ১৬০</span>
+                        </div>
+                    </label>
+
+                    <!-- Item 6 -->
+                    <label class="cursor-pointer">
+                        <input type="radio" name="diamondPack" value="Monthly Membership - 770 Tk" class="hidden pack-input" onclick="updatePrice(770)">
+                        <div class="pack-label glass-card border border-gray-800 rounded-xl p-4 text-center transition-all flex flex-col items-center justify-center gap-1">
+                            <i class="fa-solid fa-boxes-stacked text-indigo-400 text-xl mb-1"></i>
+                            <span class="font-bold text-white text-sm">Monthly</span>
+                            <span class="text-purple-400 text-xs font-medium">৳ ৭৭০</span>
+                        </div>
+                    </label>
+
+                </div>
+            </div>
+
+            <!-- Step 3: Payment -->
+            <div class="glass-card rounded-2xl p-6 shadow-xl">
+                <div class="flex items-center gap-3 mb-4">
+                    <span class="bg-purple-600 text-white w-7 h-7 rounded-full flex items-center justify-center font-bold text-sm">৩</span>
+                    <h2 class="text-lg font-semibold text-white">পেমেন্ট করার নিয়ম</h2>
+                </div>
+                
+                <!-- Payment Numbers Display -->
+                <div class="bg-black/30 border border-purple-900/40 rounded-xl p-4 mb-4 space-y-2 text-sm">
+                    <div class="flex justify-between items-center border-b border-gray-800 pb-2">
+                        <span class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-pink-500"></span> bKash (Personal):</span>
+                        <span class="font-bold tracking-wider text-white">01719221925</span>
+                    </div>
+                    <div class="flex justify-between items-center">
+                        <span class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-orange-500"></span> Nagad (Personal):</span>
+                        <span class="font-bold tracking-wider text-white">01719221925</span>
+                    </div>
+                </div>
+                <p class="text-xs text-gray-400 mb-4 bg-purple-950/20 p-3 rounded-lg border border-purple-900/20">
+                    💡 উপরে দেওয়া যেকোনো নাম্বারে "Send Money" করার পর নিচের বক্সে আপনার বিকাশ/নগদ নম্বর এবং ট্রানজেকশন আইডি (TxID) দিন।
+                </p>
+
+                <!-- Payment Input Fields -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs text-gray-400 mb-1.5 ml-1">যে নম্বর থেকে টাকা পাঠিয়েছেন</label>
+                        <input type="number" id="senderNumber" required placeholder="017XXXXXXXX" 
+                            class="w-full bg-black/40 border border-gray-700 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-purple-500 transition-all text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs text-gray-400 mb-1.5 ml-1">Transaction ID (TxID)</label>
+                        <input type="text" id="trxId" required placeholder="A7B9CXYZ" 
+                            class="w-full bg-black/40 border border-gray-700 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-purple-500 transition-all text-sm uppercase">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Submit Button Area -->
+            <div class="glass-card rounded-2xl p-6 shadow-xl flex flex-col sm:flex-row justify-between items-center gap-4">
+                <div>
+                    <span class="text-xs text-gray-400 block">সর্বমোট মূল্য</span>
+                    <span class="text-3xl font-extrabold text-white">৳ <span id="totalPrice" class="text-purple-500">0</span></span>
+                </div>
+                <button type="submit" class="glow-btn w-full sm:w-auto bg-purple-600 hover:bg-purple-700 text-white font-bold px-8 py-4 rounded-xl flex items-center justify-center gap-2 cursor-pointer transition-all">
+                    <i class="fa-solid fa-bolt"></i> Order on WhatsApp
+                </button>
+            </div>
+
+        </form>
+    </main>
+
+    <!-- Footer -->
+    <footer class="text-center text-gray-600 text-xs pb-8">
+        &copy; 2026 Moon Top Up. All Rights Reserved.
+    </footer>
+
+    <!-- Logic Script -->
+    <script>
+        // আপনার পার্সোনাল হোয়াটসঅ্যাপ নম্বর এখানে দিন (Country Code সহ, যেমন: 8801700000000)
+        const MY_WHATSAPP_NUMBER = "8801947119248"; 
+
+        function updatePrice(price) {
+            document.getElementById('totalPrice').innerText = price;
+        }
+
+        function handleOrder(event) {
+            event.preventDefault();
+
+            // Form Data Extract
+            const uid = document.getElementById('playerUid').value;
+            const sender = document.getElementById('senderNumber').value;
+            const trx = document.getElementById('trxId').value;
+            const selectedPack = document.querySelector('input[name="diamondPack"]:checked').value;
+            const finalPrice = document.getElementById('totalPrice').innerText;
+
+            // Crafting WhatsApp Message
+            const message = `* New Order Received - Moon Top Up *%0A%0A` +
+                            `🎮 *Player UID:* ${uid}%0A` +
+                            `💎 *Package:* ${selectedPack}%0A` +
+                            `💰 *Amount:* ৳ ${finalPrice}%0A` +
+                            `📱 *Sender No:* ${sender}%0A` +
+                            `🔑 *TxID:* ${trx.toUpperCase()}%0A%0A` +
+                            `দয়া করে অর্ডারটি চেক করে কমপ্লিট করুন। ধন্যবাদ!`;
+
+            // Redirecting to WhatsApp URL
+            const whatsappUrl = `https://wa.me/${MY_WHATSAPP_NUMBER}?text=${message}`;
+            window.open(whatsappUrl, '_blank');
+        }
+    </script>
+</body>
+</html>
